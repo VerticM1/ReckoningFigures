@@ -2403,7 +2403,7 @@ export const course = [
         "title": "Inequality Basics",
         "source": "figure-013.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "eq": "5 = 5",
@@ -2603,7 +2603,7 @@ export const course = [
         "title": "Multiply & Divide Rules",
         "source": "figure-014.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "eq": "2x < 10",
@@ -2803,7 +2803,7 @@ export const course = [
         "title": "Multi-Step Inequalities",
         "source": "figure-015.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "eq": "2x + 5 < 15",
@@ -3003,7 +3003,7 @@ export const course = [
         "title": "Graphing Inequalities",
         "source": "figure-016.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "tutorial",
@@ -3324,7 +3324,7 @@ export const course = [
         "title": "Compound Inequalities",
         "source": "figure-017.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "eq": "-3 < x < 5",
@@ -3508,7 +3508,7 @@ export const course = [
         "title": "Word Problems",
         "source": "figure-018.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "eq": "x ≥ 18",
@@ -3714,7 +3714,7 @@ export const course = [
         "title": "Unit Conversions",
         "source": "figure-019.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "type": "tutorial",
@@ -3935,7 +3935,7 @@ export const course = [
         "title": "Rate of Change",
         "source": "figure-020.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -4434,7 +4434,7 @@ export const course = [
         "title": "Modeling Linear Systems",
         "source": "figure-021.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -4933,7 +4933,7 @@ export const course = [
         "title": "Graphing Linear Systems",
         "source": "figure-022.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -5448,7 +5448,7 @@ export const course = [
         "title": "Substitution Method",
         "source": "figure-023.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -5947,7 +5947,7 @@ export const course = [
         "title": "Elimination Method",
         "source": "figure-024.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -6446,7 +6446,7 @@ export const course = [
         "title": "Systems Word Problems",
         "source": "figure-025.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -6753,7 +6753,7 @@ export const course = [
         "title": "Linear-Quadratic Systems",
         "source": "figure-026.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -7066,7 +7066,7 @@ export const course = [
         "title": "Introduction to Quadratics",
         "source": "figure-027.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -7373,7 +7373,7 @@ export const course = [
         "title": "Factoring Basics",
         "source": "figure-028.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -7680,7 +7680,7 @@ export const course = [
         "title": "Advanced Factoring",
         "source": "figure-029.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -7987,7 +7987,7 @@ export const course = [
         "title": "Solving by Factoring",
         "source": "figure-030.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -8294,7 +8294,7 @@ export const course = [
         "title": "Completing the Square",
         "source": "figure-031.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -8601,7 +8601,7 @@ export const course = [
         "title": "Quadratic Formula",
         "source": "figure-032.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -8908,7 +8908,7 @@ export const course = [
         "title": "Graphing Parabolas",
         "source": "figure-033.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -9215,7 +9215,7 @@ export const course = [
         "title": "Quadratic Applications",
         "source": "figure-034.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -9528,7 +9528,7 @@ export const course = [
         "title": "Introduction to Polynomials",
         "source": "figure-035.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -9835,7 +9835,7 @@ export const course = [
         "title": "Adding & Subtracting Polynomials",
         "source": "figure-036.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -10142,7 +10142,7 @@ export const course = [
         "title": "Multiplying Monomials & Polynomials",
         "source": "figure-037.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -10449,7 +10449,7 @@ export const course = [
         "title": "FOIL Method",
         "source": "figure-038.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -10756,7 +10756,7 @@ export const course = [
         "title": "Special Products",
         "source": "figure-039.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -11063,7 +11063,7 @@ export const course = [
         "title": "Multiplying Polynomials",
         "source": "figure-040.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -11370,7 +11370,7 @@ export const course = [
         "title": "Dividing Polynomials",
         "source": "figure-041.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -11677,7 +11677,7 @@ export const course = [
         "title": "Polynomial Applications",
         "source": "figure-042.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -11990,7 +11990,7 @@ export const course = [
         "title": "Product & Quotient Rules",
         "source": "figure-043.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -12297,7 +12297,7 @@ export const course = [
         "title": "Power Rules",
         "source": "figure-044.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -12604,7 +12604,7 @@ export const course = [
         "title": "Zero & Negative Exponents",
         "source": "figure-045.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -12911,7 +12911,7 @@ export const course = [
         "title": "Scientific Notation",
         "source": "figure-046.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -13218,7 +13218,7 @@ export const course = [
         "title": "Introduction to Radicals",
         "source": "figure-047.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -13525,7 +13525,7 @@ export const course = [
         "title": "Simplifying Radicals",
         "source": "figure-048.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -13832,7 +13832,7 @@ export const course = [
         "title": "Operations with Radicals",
         "source": "figure-049.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -14139,7 +14139,7 @@ export const course = [
         "title": "Rational Exponents",
         "source": "figure-050.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -14452,7 +14452,7 @@ export const course = [
         "title": "Introduction to Functions",
         "source": "figure-051.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -14759,7 +14759,7 @@ export const course = [
         "title": "Function Representations",
         "source": "figure-052.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -15066,7 +15066,7 @@ export const course = [
         "title": "Linear Functions",
         "source": "figure-053.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -15373,7 +15373,7 @@ export const course = [
         "title": "Function Operations",
         "source": "figure-054.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -15680,7 +15680,7 @@ export const course = [
         "title": "Composite Functions",
         "source": "figure-055.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -15987,7 +15987,7 @@ export const course = [
         "title": "Inverse Functions",
         "source": "figure-056.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -16294,7 +16294,7 @@ export const course = [
         "title": "Piecewise Functions",
         "source": "figure-057.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -16601,7 +16601,7 @@ export const course = [
         "title": "Function Applications",
         "source": "figure-058.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "mode": "learn",
@@ -16908,7 +16908,7 @@ export const course = [
         "title": "Exponential Models",
         "source": "figure-059.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "type": "multiple-choice",
@@ -17407,7 +17407,7 @@ export const course = [
         "title": "Arithmetic and Geometric Sequences",
         "source": "figure-060.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "type": "multiple-choice",
@@ -17912,7 +17912,7 @@ export const course = [
         "title": "Distributions and Summary Statistics",
         "source": "figure-061.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "type": "multiple-choice",
@@ -18291,7 +18291,7 @@ export const course = [
         "title": "Scatterplots and Lines of Fit",
         "source": "figure-062.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "type": "multiple-choice",
@@ -18672,7 +18672,7 @@ export const course = [
         "title": "Association and Statistical Claims",
         "source": "figure-063.html",
         "available": true,
-        "premium": true,
+        "premium": false,
         "questions": [
           {
             "type": "multiple-choice",

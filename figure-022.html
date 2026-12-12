@@ -409,17 +409,6 @@
     </div>
 
     <script>
-        (function checkPremiumAccess() {
-            const userProgress = JSON.parse(localStorage.getItem('userProgress') || '{}');
-            const isPremium = userProgress.premium === true;
-            
-            if (!isPremium) {
-                alert('⚠️ Module 3 requires Premium access.\n\nUpgrade to unlock all 70+ figures!');
-                window.location.href = 'main-menu-modules.html';
-                return;
-            }
-        })();
-
         const state = {
             current: 0,
             total: 12,

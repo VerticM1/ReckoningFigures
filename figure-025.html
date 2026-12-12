@@ -409,17 +409,6 @@
     </div>
 
     <script>
-        (function checkPremiumAccess() {
-            const userProgress = JSON.parse(localStorage.getItem('userProgress') || '{}');
-            const isPremium = userProgress.premium === true;
-            
-            if (!isPremium) {
-                alert('⚠️ Module 3 requires Premium access.\n\nUpgrade to unlock all 70+ figures!');
-                window.location.href = 'main-menu-modules.html';
-                return;
-            }
-        })();
-
         const state = {
             current: 0,
             total: 12,
@@ -537,7 +526,7 @@
             // CHALLENGE
             {
                 mode: 'challenge',
-                q: 'A rectangle's perimeter is 40. Length is 3 more than width. System:',
+                q: 'A rectangle’s perimeter is 40. Length is 3 more than width. System:',
                 choices: [
                     '2L + 2W = 40 and L = W + 3',
                     'L + W = 40 and L = 3W',

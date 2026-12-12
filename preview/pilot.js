@@ -22,7 +22,7 @@ export function mountPilot(api, doc=document) {
  function button(label,action){const b=doc.createElement('button');b.type='button';b.className='button secondary';b.textContent=label;b.onclick=async()=>{b.disabled=true;try{await action();}catch(e){notify(error(e));}finally{b.disabled=false;}};return b;}
  function show(data){form.hidden=true;$('result').hidden=false;$('result').replaceChildren();const h=doc.createElement('h2');h.textContent='Your request is saved.';const p=doc.createElement('p');p.textContent=`Status: ${data.status}. Return with this account to check progress. For a new request, look for a confirmation email from Reckoning Figures Schools. Check spam if needed.`;$('result').append(h,p);}
  async function renderUser(user){
-  const version=++generation;currentUser=user;$('identity').replaceChildren();$('verification').replaceChildren();$('account-panel').hidden=!!user;form.hidden=false;$('result').hidden=true;submit.disabled=false;submit.textContent='Submit pilot request';$('submit-note').hidden=!!user;
+  const version=++generation;currentUser=user;$('identity').replaceChildren();$('verification').replaceChildren();$('account-panel').hidden=!!user;form.hidden=false;$('result').hidden=true;submit.disabled=false;submit.textContent='Request a classroom';$('submit-note').hidden=!!user;
   if(!user)return;
   $('account-password').value='';
   $('identity').append(doc.createTextNode(`Application email: ${user.email}. `),button('Use another account',async()=>{await api.logout();notify('Sign in with the email you want to use for this application.');}));
@@ -38,7 +38,7 @@ export function mountPilot(api, doc=document) {
   if(authBusy)return;authBusy=true;$('account-form').querySelectorAll('button').forEach(b=>b.disabled=true);
   try{const result=await action();await renderUser(result.user);
    if(registering&&!result.user.emailVerified){try{await api.verifyEmail();notify('Account created. Check your inbox for the verification link, then return here.');}catch(e){notify('Your account was created, but the verification email could not be sent. Choose Resend email to try again.');}}
-   else notify(result.user.emailVerified?'Signed in. Review your details, then submit your pilot request.':'Signed in. Check your inbox for the verification link. This page will update automatically.');
+   else notify(result.user.emailVerified?'Signed in. Review your details, then submit your classroom request.':'Signed in. Check your inbox for the verification link. This page will update automatically.');
   }catch(e){notify(error(e));if(e.code==='auth/email-already-in-use'){mode='login';updateMode();}}
   finally{authBusy=false;$('account-form').querySelectorAll('button').forEach(b=>b.disabled=false);}
  }

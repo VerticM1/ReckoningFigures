@@ -64,7 +64,7 @@
             margin-top: 4px;
         }
 
-        .premium-badge {
+        .course-badge {
             padding: 8px 16px;
             background: linear-gradient(135deg, #FFA500 0%, #FF6B00 100%);
             border-radius: 20px;
@@ -230,16 +230,6 @@
 </head>
 <body>
     <script>
-        (function checkPremiumAccess() {
-            const userProgress = JSON.parse(localStorage.getItem('userProgress') || '{}');
-            const isPremium = userProgress.premium === true;
-            
-            if (!isPremium) {
-                alert('⚠️ Module 7 requires Premium access.\n\nUpgrade to unlock all 70+ figures!');
-                window.location.href = 'main-menu-modules.html';
-                return;
-            }
-        })();
     </script>
 
     <div id="header">
@@ -248,7 +238,7 @@
             <div class="module-label">Module 7</div>
             <div class="module-name">Functions</div>
         </div>
-        <div class="premium-badge">Premium</div>
+        <div class="course-badge">Free</div>
     </div>
 
     <div class="progress-section">

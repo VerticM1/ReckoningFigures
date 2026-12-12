@@ -2,7 +2,7 @@ import * as api from '../owner/client.js?v=4c054e62dd68';
 const app=document.querySelector('#join-app'),token=new URLSearchParams(location.search).get('invite');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let user,invitation,mode='register',busy=false,name='',epoch=0;
-const brand='<a class="org-brand" href="../"><img src="../assets/brand-transparent.png" alt=""><span>Reckoning Figures<small>STAFF INVITATION</small></span></a>';
+const brand='<a class="org-brand" href="../../"><img src="../assets/brand-transparent.png" alt=""><span>Reckoning Figures<small>STAFF INVITATION</small></span></a>';
 function frame(body){app.innerHTML=`<div class="join-shell">${brand}<section class="org-panel">${body}<p class="staff-error" id="error" role="alert"></p></section></div>`;}
 const message=e=>e.code==='permission-denied'?'This account cannot use this invitation. Sign in with the exact email address invited. The invitation or school access may also need an administrator’s help.':e.code==='auth/email-already-in-use'?'This email already has an account. Choose Sign in.':e.code?.startsWith('auth/')?'Could not complete that step. Check your details and try again.':e.message||'Could not connect. Try again.';
 async function run(fn){if(busy)return;busy=true;app.querySelectorAll('button').forEach(b=>b.disabled=true);try{await fn();}catch(e){document.querySelector('#error').textContent=message(e);}finally{busy=false;app.querySelectorAll('button').forEach(b=>b.disabled=false);}}

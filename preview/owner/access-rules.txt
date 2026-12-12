@@ -159,8 +159,7 @@ function schoolManager(schoolId) {
 }
 function licenseOpen(schoolId) {
   let s = get(/databases/$(database)/documents/schools/$(schoolId)).data;
-  return s.status in ['pilot','active'] && s.license.startsOn <= request.time
-    && request.time < s.license.endsOn && 'algebra1' in s.license.courses;
+  return s.status in ['pilot','active'] && 'algebra1' in s.license.courses;
 }
 function occupied(schoolId) {
   let p = /databases/$(database)/documents/schools/$(schoolId)/usage/seats;
@@ -253,6 +252,10 @@ function classStudent(s,c) {
   && get(/databases/$(database)/documents/schools/$(s)/members/$(request.auth.uid)).data.role == 'student'
   && exists(/databases/$(database)/documents/schools/$(s)/classes/$(c)/students/$(request.auth.uid));
 }
+function assignedStudent(s,c,a) {
+ let data = get(/databases/$(database)/documents/schools/$(s)/classes/$(c)/assignments/$(a)).data;
+ return !('recipientIds' in data) || request.auth.uid in data.recipientIds;
+}
 function classReader(s,c) { return classManager(s,c) || classStudent(s,c); }
 match /schools/{s}/classes/{c} {
  allow get: if classReader(s,c);
@@ -280,7 +283,8 @@ match /schools/{s}/classes/{c} {
  match /assignments/{a} {
   allow read: if classReader(s,c);
   allow create: if classManager(s,c) && licenseOpen(s)
-   && request.resource.data.keys().hasOnly(['title','instructions','lessonIds','due','createdBy','createdAt'])
+   && request.resource.data.keys().hasOnly(['title','instructions','lessonIds','due','createdBy','createdAt','recipientIds'])
+   && (!('recipientIds' in request.resource.data) || (request.resource.data.recipientIds is list && request.resource.data.recipientIds.size() > 0 && request.resource.data.recipientIds.size() <= 500 && request.resource.data.recipientIds.toSet().size() == request.resource.data.recipientIds.size()))
    && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 80
    && request.resource.data.instructions is string && request.resource.data.instructions.size() <= 500
    && request.resource.data.lessonIds is list && request.resource.data.lessonIds.size() > 0 && request.resource.data.lessonIds.size() <= 100
@@ -292,14 +296,14 @@ match /schools/{s}/classes/{c} {
   // Read-only authorization probe; no stored document is needed. Always read from server.
   // Historical assignment/result reads remain available when a license is inactive.
   match /practice/{lesson} {
-   allow get: if classStudent(s,c) && licenseOpen(s)
+   allow get: if classStudent(s,c) && assignedStudent(s,c,a) && licenseOpen(s)
     && lesson.matches('^[1-9][0-9]?$') && int(lesson) in availableLessons()
     && int(lesson) in get(/databases/$(database)/documents/schools/$(s)/classes/$(c)/assignments/$(a)).data.lessonIds;
    allow list, create, update, delete: if false;
   }
   match /results/{r} {
    allow read: if classManager(s,c) || (classStudent(s,c) && resource.data.uid == request.auth.uid);
-   allow create: if classStudent(s,c) && licenseOpen(s)
+   allow create: if classStudent(s,c) && assignedStudent(s,c,a) && licenseOpen(s)
     && request.resource.data.keys().hasOnly(['uid','lessonId','questions','firstTry','supportSteps','seconds','completedAt','sessionId'])
     && request.resource.data.uid == request.auth.uid
     && request.resource.data.lessonId is int

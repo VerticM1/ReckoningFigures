@@ -4,26 +4,19 @@ export async function approvePilot(api,row,values,progress=()=>{}) {
  if(!await api.access())throw Error('Platform owner access is required.');
  if(!/^[A-Za-z0-9_-]{1,100}$/.test(row.id))throw Error('Invalid application identifier.');
  if(row.status==='closed')throw Error('Reopen the application before approving it.');
- // Enforce approved pilot terms before any write. The backend must enforce these too.
- const seats=Number(values.seats);
- if(!Number.isInteger(seats)||seats<1||seats>30)throw Error('Free classroom pilots are limited to 30 student seats.');
- if(values.plan&&values.plan!=='pilot')throw Error('Pilot approval cannot assign a paid plan.');
- const start=Date.parse(values.startsOn+'T00:00:00Z'),end=Date.parse(values.endsOn+'T00:00:00Z');
- if(!Number.isFinite(start)||!Number.isFinite(end)||end-start!==30*86400000)throw Error('The free pilot must run for exactly 30 days (end date exclusive, UTC).');
- const today=new Date().toISOString().slice(0,10);
- if(values.startsOn!==today)throw Error('A new pilot must start today (UTC).');
+ // Keep legacy date fields for compatibility with existing school records.
  const id='pilot_'+row.id,token='pilot_'+row.id+'_staff';
  const all=await api.schools();let school=all.find(s=>s.id===id);
  if(!school){
-  progress('Creating the pilot school…');
-  try{await api.saveSchool(id,{...values,status:'pilot',plan:'pilot'},0);}catch(e){
+  progress('Creating the school…');
+  try{await api.saveSchool(id,{...values,status:'active',plan:'school',seats:100000,startsOn:new Date().toISOString().slice(0,10),endsOn:'9999-12-31'},0);}catch(e){
    // A concurrent approval may have created the same school. Only continue if it exists.
    const fresh=await api.schools();if(!fresh.some(s=>s.id===id))throw e;
   }
   school=(await api.schoolContext(id)).school;
  }
  // An existing school is never silently overwritten by a retry.
- const now=Date.now();if(!['pilot','active'].includes(school.status)||school.license.startsOn.toMillis()>now||school.license.endsOn.toMillis()<=now)throw Error('The school is saved, but its license is not active today. Open the school to adjust dates/status, then retry.');
+ if(!['pilot','active'].includes(school.status))throw Error('The school is inactive. Review its status before inviting staff.');
  progress('Preparing the staff invitation…');
  let invites=await api.staffInvitations.list(id),invite=invites.find(i=>i.token===token);
  if(!invite){
